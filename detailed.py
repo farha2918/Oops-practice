@@ -1,41 +1,6 @@
-# my_dict = {
-#     1:{
-#         1:{'firstname':'Fara', 'lastname':'Kureshi', 'address':'Ameerpet', 'Physics': 45, 'Chemistry':80, 'Maths':99},
-#         2:{'firstname':'Sana', 'lastname':'Haidri', 'address':'Erragadda', 'Physics': 88, 'Chemistry':50, 'Maths':90}, 
-#         3:{}
-#     },
-#     2:{
-#         1:{},
-#         2:{},
-#         3:{}
-#         }, 
-#     3:{
-#         1:{},
-#         2:{}, 
-#         3:{}
-#         } 
-#     }
-
-# class Student:
-#     def __init__(self, roll_no, std):
-#         self.roll = roll_no
-#         self.std = std
-#     def student_fullname(self):
-#         for i in my_dict:
-#             if i == self.std:
-#                 return f"Fullname of Student is {my_dict[self.std][self.roll]['firstname'] + ' ' + my_dict[self.std][self.roll]['lastname']}"
-#             else:
-#                 return f"NO Student With Stanadrd: {self.std} and Roll No: {self.roll}"
-#     def percentage (self) :
-#         for i in my
-    
-
-# s1 = Student(2, 1)
-# print(s1.student_fullname())
-
 my_dict = {
-    1: {
-        1: {
+    1: { #1st stndrd
+        1: { #rollno 1
             'firstname': 'Fara',
             'lastname': 'Kureshi',
             'address': 'Ameerpet',
@@ -115,16 +80,27 @@ my_dict = {
 }
 
 class Student:
-    def __init__(self, roll_no, std):
+    def __init__(self, roll_no, std): #constructer
         self.roll = roll_no
         self.std = std
+
     def student_fullname(self):
-        for i in my_dict:
-            if i == self.std:
-                return f"Fullname of Student is {my_dict[self.std][self.roll]['firstname'] + ' ' + my_dict[self.std][self.roll]['lastname']}"
-            else:
-                return f"NO Student With Stanadrd: {self.std} and Roll No: {self.roll}"
+        if self.std in my_dict and self.roll in my_dict[self.std]:
+            student = my_dict[self.std][self.roll]
+            return f"Fullname of Student is {student['firstname']} {student['lastname']}"
+        else:
+            return f"No Student With Standard: {self.std} and Roll No: {self.roll}"
 
+    def student_percentage(self):
+        if self.std in my_dict and self.roll in my_dict[self.std]:
+            student = my_dict[self.std][self.roll]
+            total_marks = student['Physics'] + student['Chemistry'] + student['Maths']
+            percentage = (total_marks / 300) * 100
+            return f"{student['firstname']} {student['lastname']} got {percentage:.2f} %"
+        else:
+            return f"No Student With Standard: {self.std} and Roll No: {self.roll}"
+        
 
-s1 = Student(2, 1)
+s1 = Student(3, 3)
 print(s1.student_fullname())
+print(s1.student_percentage())

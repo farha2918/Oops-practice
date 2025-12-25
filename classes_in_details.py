@@ -57,7 +57,7 @@ class Bank_account:
     bank = "SBI"                      # Class Variable
 
     def __init__(self, balance):      # Constructor
-        self.balance = balance        # instance variable
+        self.balance = balance        # instance variable   , initalization of variables 
 
     def deposit(self, amount:eval):   # Instance Method
         if amount <= 0:
@@ -77,14 +77,36 @@ class Bank_account:
     @staticmethod
     def greet(name):
         return f"Welcome to our bank Mrs/ Mr {name}"
-    
 
 
-
-b1 = Bank_account(5000)
+b1 = Bank_account(5000) # instance 
 
 print(b1.deposit(1000))
 print(b1.withdrawl(2500))
 
 print(b1.balance)
 print(b1.greet("Koma"))
+
+# 1. Bank Account
+
+# Create a class BankAccount with:
+
+# Attributes: account_holder, balance
+
+# Methods:
+
+# deposit(amount)
+
+# withdraw(amount)
+
+# display_balance()
+
+# Problem Goal: Simulate basic banking operations.
+# bank = "SBI"
+# class Bank_account:
+#     def __init__(self,account_holder , balance):
+#         self.account_holder = account_holder
+#         self.balance = balance
+#     def deposit (self,amount:eval):
+#         self.
+

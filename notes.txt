@@ -1,0 +1,5 @@
+A class variable can be accessed by instance method 
+A intance variable can be accessed by instance method and class method
+
+@classmethod -- a decorateor
+#static methods cannot acces the instance  and class 
