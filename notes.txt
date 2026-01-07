@@ -3,3 +3,35 @@ A intance variable can be accessed by instance method and class method
 
 @classmethod -- a decorateor
 #static methods cannot acces the instance  and class 
+
+Points to be noted
+1 .| Feature                       | **Instance Method**  | **Class Method**    | **Static Method**      |
+| ----------------------------- | -------------------- | ------------------- | ---------------------- |
+| Belongs to                    | Object (instance)    | Class               | Class                  |
+| Uses                          | `self`               | `cls`               | No `self` / `cls`      |
+| Accesses instance variables   | ✅ Yes                | ❌ No                | ❌ No                   |
+| Accesses class variables      | ✅ Yes                | ✅ Yes               | ✅ Yes                  |
+| Can modify class variables    | ❌ No                 | ✅ Yes               | ❌ No                   |
+| Can modify instance variables | ✅ Yes                | ❌ No                | ❌ No                   |
+| Decorator used (Python)       | None                 | `@classmethod`      | `@staticmethod`        |
+| Called using                  | Object               | Class or Object     | Class or Object        |
+| Object creation required      | ✅ Yes                | ❌ No                | ❌ No                   |
+| Purpose                       | Works on object data | Works on class data | Utility / helper logic |
+-------------------------------------------------------------------------------------------
+
+1. staticmethod
+ * As the static Method cannot acces the instance and class variables directly , 
+ ✅ can access them using an explicit reference
+ a)Class name → for class variables
+
+ example:- @staticmethod
+    def school_address():
+        return f"the {Teacher.school} is located at hyderabad"
+    #  static method can access class variable through class name
+
+b)Object reference → for instance variables
+ example:-@staticmethod
+    def fav_teacher(teacher_name): 
+        return f"My fav teacher is {teacher_name.name}"
+      # static method can access instance variable through object passed as argument
+    
